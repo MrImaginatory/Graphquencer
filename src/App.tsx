@@ -36,10 +36,10 @@ function App() {
             <img src="/logo.svg" alt="Graphify Logo" className="w-10 h-10 object-contain" />
             <div className="h-6 w-[1px] bg-ps-white/10 mx-ps-12 hidden sm:block"></div>
             <h1 className="ps-display-s text-ps-white hidden sm:block">
-              Graphify<span className="font-medium text-ps-blue">Visualizer</span>
+              Graph<span className="font-medium text-ps-blue">quencer</span>
             </h1>
           </div>
-          
+
           {isLoading && (
             <div className="flex items-center gap-ps-12 px-ps-16 py-ps-6 bg-ps-blue/10 rounded-ps-pill border border-ps-blue/20">
               <div className="w-1.5 h-1.5 rounded-full bg-ps-blue animate-pulse"></div>
@@ -72,14 +72,14 @@ function App() {
                   <img src="/logo.svg" alt="Logo" className="w-12 h-12 object-contain" />
                 </div>
               </div>
-              
+
               <h2 className="ps-display-xl text-ps-white mb-ps-24 tracking-tighter">
-                Visualize Your <br /> 
+                Visualize Your <br />
                 <span className="text-transparent bg-clip-text bg-gradient-to-r from-ps-white via-ps-blue to-ps-cyan">Architectural Intent</span>
               </h2>
-              
+
               <p className="ps-display-s text-ps-gray max-w-2xl mb-ps-64 font-light leading-relaxed">
-                A high-performance neural engine for navigating complex codebases. 
+                A high-performance neural engine for navigating complex codebases.
                 Experience architectural clarity through a precision-engineered interface.
               </p>
 
