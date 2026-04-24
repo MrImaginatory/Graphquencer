@@ -1,0 +1,31 @@
+{
+    "name": "JSONLint",
+    "version": "2.0.0",
+    "features": [
+        "validator",
+        "formatter",
+        "converter"
+    ],
+    "config": {
+        "theme": "dark",
+        "autoFormat": true,
+        "indentSize": 2
+    },
+    "stats": {
+        "users": 50000,
+        "conversions": 1250000,
+        "uptime": 99.9
+    },
+    "maintainers": [
+        {
+            "name": "Alice",
+            "role": "lead"
+        },
+        {
+            "name": "Bob",
+            "role": "contributor"
+        }
+    ],
+    "isActive": true,
+    "deprecated": null
+}
