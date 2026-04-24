@@ -8,7 +8,7 @@ import { useRef } from 'react';
 
 function App() {
   const fgRef = useRef<ForceGraphMethods>(null);
-  const { fullData, isLoading, setData, setLoading } = useGraphStore();
+  const { fullData, isLoading } = useGraphStore();
 
   const hasData = fullData.nodes.length > 0;
 
@@ -58,7 +58,7 @@ function App() {
       <header className="h-16 flex items-center justify-between px-6 bg-slate-900/50 backdrop-blur-md border-b border-slate-800 shrink-0 z-10">
         <div className="flex items-center gap-4">
           <h1 className="text-xl font-bold tracking-tight text-white">
-            Graphify<span className="text-blue-400">Visualization</span>
+            Graphify<span className="text-blue-400 hidden sm:inline">Visualization</span>
           </h1>
           {isLoading && (
             <div className="flex items-center gap-2 text-slate-400 animate-pulse">

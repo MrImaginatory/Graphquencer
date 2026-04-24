@@ -14,7 +14,7 @@ const NodeDetailPanel: React.FC<NodeDetailPanelProps> = ({ onFocusNode }) => {
   if (!selectedNode) return null;
 
   return (
-    <div className="absolute top-20 left-6 w-80 max-h-[calc(100vh-120px)] bg-slate-900/90 backdrop-blur-xl border border-slate-800 rounded-2xl shadow-2xl overflow-hidden flex flex-col z-30 animate-in slide-in-from-left duration-300">
+    <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[92vw] sm:w-80 sm:top-20 sm:left-6 sm:right-auto sm:translate-x-0 sm:translate-y-0 max-h-[85vh] sm:max-h-[calc(100vh-120px)] bg-slate-900/95 backdrop-blur-2xl border border-slate-800 rounded-3xl shadow-[0_20px_50px_rgba(0,0,0,0.5)] overflow-hidden flex flex-col z-30 animate-in fade-in zoom-in-95 sm:slide-in-from-left duration-300">
       {/* Header */}
       <div className="p-4 border-b border-slate-800 flex items-center justify-between bg-slate-900/50">
         <div className="flex items-center gap-2 overflow-hidden">

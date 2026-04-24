@@ -16,11 +16,13 @@ interface GraphState {
   hoveredNode: ForceGraphNode | null;
   isLoading: boolean;
   filters: GraphFilters;
+  isFilterOpen: boolean;
   setData: (data: ForceGraphData) => void;
   setSelectedNode: (node: ForceGraphNode | null) => void;
   setHoveredNode: (node: ForceGraphNode | null) => void;
   setLoading: (loading: boolean) => void;
   setFilters: (filters: Partial<GraphFilters>) => void;
+  setFilterOpen: (open: boolean) => void;
   resetFilters: () => void;
 }
 
@@ -40,6 +42,7 @@ export const useGraphStore = create<GraphState>()(
       hoveredNode: null,
       isLoading: false,
       filters: initialFilters,
+      isFilterOpen: false,
       setData: (data) => set({ fullData: data }),
       setSelectedNode: (node) => set({ selectedNode: node }),
       setHoveredNode: (node) => set({ hoveredNode: node }),
@@ -47,6 +50,7 @@ export const useGraphStore = create<GraphState>()(
       setFilters: (newFilters) => set((state) => ({ 
         filters: { ...state.filters, ...newFilters } 
       })),
+      setFilterOpen: (open) => set({ isFilterOpen: open }),
       resetFilters: () => set({ filters: initialFilters }),
     }),
     {
@@ -55,4 +59,3 @@ export const useGraphStore = create<GraphState>()(
     }
   )
 );
-

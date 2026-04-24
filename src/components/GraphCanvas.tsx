@@ -3,7 +3,7 @@ import ForceGraph2D from 'react-force-graph-2d';
 import type { ForceGraphMethods } from 'react-force-graph-2d';
 import { useGraphStore } from '../store/useGraphStore';
 import { useFilteredGraph } from '../hooks/useFilteredGraph';
-import { ZoomIn, ZoomOut, Maximize, RotateCcw } from 'lucide-react';
+import { ZoomIn, ZoomOut, Maximize, RotateCcw, Filter } from 'lucide-react';
 
 interface GraphCanvasProps {
   onRef?: (ref: React.RefObject<ForceGraphMethods>) => void;
@@ -11,8 +11,23 @@ interface GraphCanvasProps {
 
 const GraphCanvas: React.FC<GraphCanvasProps> = ({ onRef }) => {
   const fgRef = useRef<ForceGraphMethods>(null);
-  const { selectedNode, setSelectedNode, hoveredNode, setHoveredNode } = useGraphStore();
+  const { selectedNode, setSelectedNode, hoveredNode, setHoveredNode, isFilterOpen, setFilterOpen } = useGraphStore();
   const filteredData = useFilteredGraph();
+  const [dimensions, setDimensions] = useState({ width: window.innerWidth, height: window.innerHeight - 64 }); // Subtract header height
+
+  useEffect(() => {
+    const handleResize = () => {
+      setDimensions({
+        width: window.innerWidth,
+        height: window.innerHeight - 64
+      });
+    };
+
+    window.addEventListener('resize', handleResize);
+    handleResize(); // Initial call
+
+    return () => window.removeEventListener('resize', handleResize);
+  }, []);
 
   // Highlighting state
   const [highlightNodes, setHighlightNodes] = useState(new Set());
@@ -86,6 +101,8 @@ const GraphCanvas: React.FC<GraphCanvasProps> = ({ onRef }) => {
       <ForceGraph2D
         ref={fgRef as any}
         graphData={filteredData}
+        width={dimensions.width}
+        height={dimensions.height}
         nodeLabel={(node: any) => `
           <div class="p-3 bg-slate-900/95 backdrop-blur-md border border-slate-700 rounded-lg shadow-2xl min-w-[150px]">
             <div class="font-bold text-blue-400 mb-2 border-b border-slate-800 pb-1">${node.name}</div>
@@ -150,19 +167,31 @@ const GraphCanvas: React.FC<GraphCanvasProps> = ({ onRef }) => {
       />
 
       {/* Control Buttons */}
-      <div className="absolute bottom-6 left-6 flex flex-col gap-2 z-20">
-        <button onClick={zoomIn} className="p-3 bg-slate-900/80 backdrop-blur-md border border-slate-800 rounded-xl text-slate-300 hover:text-white hover:bg-slate-800 transition-all shadow-xl" title="Zoom In">
-          <ZoomIn size={20} />
-        </button>
-        <button onClick={zoomOut} className="p-3 bg-slate-900/80 backdrop-blur-md border border-slate-800 rounded-xl text-slate-300 hover:text-white hover:bg-slate-800 transition-all shadow-xl" title="Zoom Out">
-          <ZoomOut size={20} />
-        </button>
-        <button onClick={zoomToFit} className="p-3 bg-slate-900/80 backdrop-blur-md border border-slate-800 rounded-xl text-slate-300 hover:text-white hover:bg-slate-800 transition-all shadow-xl mt-2" title="Fit to Screen">
-          <Maximize size={20} />
-        </button>
-        <button onClick={resetCamera} className="p-3 bg-slate-900/80 backdrop-blur-md border border-slate-800 rounded-xl text-slate-300 hover:text-white hover:bg-slate-800 transition-all shadow-xl" title="Reset View">
-          <RotateCcw size={20} />
-        </button>
+      <div className="absolute bottom-6 left-1/2 -translate-x-1/2 flex items-center gap-2 z-20">
+        <div className="flex items-center bg-slate-900/80 backdrop-blur-md border border-slate-800 rounded-xl overflow-hidden shadow-2xl">
+          <button 
+            onClick={() => setFilterOpen(!isFilterOpen)} 
+            className={`p-3 transition-all border-r border-slate-800 ${isFilterOpen ? 'text-blue-400 bg-blue-500/10' : 'text-slate-300 hover:text-white hover:bg-slate-800'}`} 
+            title="Toggle Filters"
+          >
+            <Filter size={20} />
+          </button>
+          <button onClick={zoomIn} className="p-3 text-slate-300 hover:text-white hover:bg-slate-800 transition-all border-r border-slate-800" title="Zoom In">
+            <ZoomIn size={20} />
+          </button>
+          <button onClick={zoomOut} className="p-3 text-slate-300 hover:text-white hover:bg-slate-800 transition-all" title="Zoom Out">
+            <ZoomOut size={20} />
+          </button>
+        </div>
+        
+        <div className="flex items-center bg-slate-900/80 backdrop-blur-md border border-slate-800 rounded-xl overflow-hidden shadow-2xl">
+          <button onClick={zoomToFit} className="p-3 text-slate-300 hover:text-white hover:bg-slate-800 transition-all border-r border-slate-800" title="Fit to Screen">
+            <Maximize size={20} />
+          </button>
+          <button onClick={resetCamera} className="p-3 text-slate-300 hover:text-white hover:bg-slate-800 transition-all" title="Reset View">
+            <RotateCcw size={20} />
+          </button>
+        </div>
       </div>
     </div>
   );
