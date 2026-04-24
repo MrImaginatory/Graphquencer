@@ -1,28 +1,177 @@
 @import "tailwindcss";
 
+@theme {
+  --color-ps-blue: #0070cc;
+  --color-ps-cyan: #1eaedb;
+  --color-ps-black: #000000;
+  --color-ps-white: #ffffff;
+  --color-ps-ice: #f5f7fa;
+  --color-ps-orange: #d53b00;
+  --color-ps-orange-active: #aa2f00;
+  --color-ps-charcoal: #1f1f1f;
+  --color-ps-gray: #6b6b6b;
+  --color-ps-mist: #f3f3f3;
+  --color-ps-link-hover: #1883fd;
+  --color-ps-link-dark: #0068bd;
+  --color-ps-link-inverse: #53b1ff;
+  --color-ps-warning: #c81b3a;
+  --color-ps-shadow-black: #121314;
+
+  --font-sst: "SST", "Arial", "Helvetica", sans-serif;
+
+  --font-weight-light: 300;
+  --font-weight-normal: 400;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600;
+  --font-weight-bold: 700;
+
+  --shadow-ps-06: 0 5px 9px 0 rgba(0, 0, 0, 0.06);
+  --shadow-ps-08: 0 5px 9px 0 rgba(0, 0, 0, 0.08);
+  --shadow-ps-16: 0 5px 9px 0 rgba(0, 0, 0, 0.16);
+  --shadow-ps-80: 0 5px 9px 0 rgba(0, 0, 0, 0.8);
+  --shadow-ps-blue-ring: 0 0 0 2px #0070cc;
+  --shadow-ps-focus: 0 0 0 2px #0070cc;
+
+  --spacing-ps-2: 2px;
+  --spacing-ps-4: 4px;
+  --spacing-ps-8: 8px;
+  --spacing-ps-12: 12px;
+  --spacing-ps-16: 16px;
+  --spacing-ps-24: 24px;
+  --spacing-ps-32: 32px;
+  --spacing-ps-48: 48px;
+  --spacing-ps-64: 64px;
+  --spacing-ps-96: 96px;
+
+  --radius-ps-2: 2px;
+  --radius-ps-3: 3px;
+  --radius-ps-6: 6px;
+  --radius-ps-12: 12px;
+  --radius-ps-13: 13px;
+  --radius-ps-19: 19px;
+  --radius-ps-20: 20px;
+  --radius-ps-24: 24px;
+  --radius-ps-36: 36px;
+  --radius-ps-48: 48px;
+  --radius-ps-pill: 999px;
+
+  --animate-ps-hover: ps-hover 180ms ease forwards;
+  --animate-ps-glow: ps-glow 3s ease-in-out infinite;
+  --animate-ps-float: ps-float 6s ease-in-out infinite;
+
+  @keyframes ps-hover {
+    to {
+      transform: scale(1.2);
+    }
+  }
+
+  @keyframes ps-glow {
+    0%, 100% { opacity: 0.5; filter: blur(40px); }
+    50% { opacity: 0.8; filter: blur(60px); }
+  }
+
+  @keyframes ps-float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+  }
+}
+
 :root {
-  font-family: Inter, system-ui, Avenir, Helvetica, Arial, sans-serif;
+  font-family: var(--font-sst);
   line-height: 1.5;
-  font-weight: 400;
-
-  color-scheme: dark light;
-  color: rgba(255, 255, 255, 0.87);
-  background-color: #0f172a;
-
-  font-synthesis: none;
-  text-rendering: optimizeLegibility;
+  color: var(--color-ps-charcoal);
+  background-color: var(--color-ps-white);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
 body {
   margin: 0;
-  display: flex;
-  place-items: center;
   min-width: 320px;
   min-height: 100vh;
 }
 
-#root {
-  width: 100%;
+/* PlayStation Section Gradients */
+.ps-gradient-light {
+  background: linear-gradient(to bottom, #ffffff, #f5f7fa);
 }
+
+.ps-gradient-dark {
+  background: linear-gradient(to bottom, #121314, #000000);
+}
+
+/* Signature Hover Effect */
+.ps-hover-signature {
+  transition: all 180ms ease;
+}
+
+.ps-hover-signature:hover {
+  background-color: var(--color-ps-cyan) !important;
+  color: var(--color-ps-white) !important;
+  border: 2px solid var(--color-ps-white) !important;
+  box-shadow: 0 0 20px rgba(0, 112, 204, 0.4), 0 0 0 2px var(--color-ps-blue) !important;
+  transform: scale(1.03);
+  z-index: 50;
+}
+
+.ps-display-xl { font-size: 54px; font-weight: 300; line-height: 1.25; letter-spacing: -0.1px; }
+.ps-display-l { font-size: 44px; font-weight: 300; line-height: 1.25; letter-spacing: 0.1px; }
+.ps-display-m { font-size: 28px; font-weight: 300; line-height: 1.25; letter-spacing: 0.1px; }
+.ps-display-s { font-size: 22px; font-weight: 300; line-height: 1.25; letter-spacing: 0.1px; }
+
+.ps-ui-heading { font-size: 18px; font-weight: 600; line-height: 1.0; }
+.ps-button { font-size: 18px; font-weight: 500; line-height: 1.25; letter-spacing: 0.4px; }
+.ps-caption-bold { font-size: 14px; font-weight: 700; line-height: 1.4; }
+.ps-caption-mid { font-size: 14px; font-weight: 600; line-height: 1.4; }
+.ps-micro-caption { font-size: 12px; font-weight: 500; line-height: 1.5; }
+
+/* Premium Glass & Glows */
+.ps-glass {
+  background: rgba(31, 31, 31, 0.85);
+  backdrop-filter: blur(24px) saturate(180%);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.8);
+}
+
+.ps-glass-light {
+  background: rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.ps-glow-blue {
+  box-shadow: 0 0 20px rgba(0, 112, 204, 0.3);
+}
+
+.ps-glow-cyan {
+  box-shadow: 0 0 20px rgba(30, 174, 219, 0.3);
+}
+
+.ps-vignette {
+  background: radial-gradient(circle, transparent 20%, rgba(0,0,0,0.4) 100%);
+  pointer-events: none;
+}
+
+.ps-panel-gradient {
+  background: linear-gradient(135deg, rgba(31, 31, 31, 0.95) 0%, rgba(18, 19, 20, 0.95) 100%);
+}
+
+.ps-card-hover {
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.ps-card-hover:hover {
+  transform: translateY(-4px);
+  border-color: var(--color-ps-blue);
+  background: rgba(0, 112, 204, 0.05);
+}
+
+/* Hide scrollbar for cleaner UI */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+

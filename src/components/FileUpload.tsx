@@ -6,7 +6,7 @@ const MAX_FILE_SIZE = 100 * 1024 * 1024; // 100MB
 
 const FileUpload: React.FC = () => {
   const fileInputRef = useRef<HTMLInputElement>(null);
-  const { setData, setLoading } = useGraphStore();
+  const { setData, setLoading, isLoading } = useGraphStore();
 
   const handleFileChange = async (event: React.ChangeEvent<HTMLInputElement>) => {
     const file = event.target.files?.[0];
@@ -58,7 +58,7 @@ const FileUpload: React.FC = () => {
   };
 
   return (
-    <div className="flex items-center gap-2">
+    <div className="flex items-center gap-ps-16">
       <input
         type="file"
         ref={fileInputRef}
@@ -67,15 +67,16 @@ const FileUpload: React.FC = () => {
         className="hidden"
       />
       <button
-        disabled={useGraphStore.getState().isLoading}
+        disabled={isLoading}
         onClick={() => fileInputRef.current?.click()}
-        className="flex items-center gap-2 px-4 py-2 bg-blue-600 hover:bg-blue-500 disabled:opacity-50 disabled:cursor-not-allowed text-white rounded-lg font-medium transition-all shadow-lg shadow-blue-900/20 active:scale-95"
+        className="flex items-center justify-center gap-3 px-6 h-[48px] bg-[#0070cc] disabled:opacity-50 disabled:cursor-not-allowed text-white rounded-[999px] font-[500] text-[18px] tracking-[0.4px] transition-all duration-[180ms] ease-in-out border-2 border-transparent hover:bg-[#1eaedb] hover:border-white hover:shadow-[0_0_0_2px_#0070cc] hover:scale-[1.2] origin-center z-10"
       >
-        <Upload size={18} />
-        <span className="hidden sm:inline">Upload Graph</span>
+        <Upload size={18} className="shrink-0" strokeWidth={2} />
+        <span className="hidden sm:inline">Upload Archive</span>
       </button>
     </div>
   );
 };
 
 export default FileUpload;
+

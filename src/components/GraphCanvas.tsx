@@ -3,7 +3,7 @@ import ForceGraph2D from 'react-force-graph-2d';
 import type { ForceGraphMethods } from 'react-force-graph-2d';
 import { useGraphStore } from '../store/useGraphStore';
 import { useFilteredGraph } from '../hooks/useFilteredGraph';
-import { ZoomIn, ZoomOut, Maximize, RotateCcw, Filter } from 'lucide-react';
+import { Maximize, Filter, Plus, Minus } from 'lucide-react';
 
 interface GraphCanvasProps {
   onRef?: (ref: React.RefObject<ForceGraphMethods>) => void;
@@ -13,18 +13,18 @@ const GraphCanvas: React.FC<GraphCanvasProps> = ({ onRef }) => {
   const fgRef = useRef<ForceGraphMethods>(null);
   const { selectedNode, setSelectedNode, hoveredNode, setHoveredNode, isFilterOpen, setFilterOpen } = useGraphStore();
   const filteredData = useFilteredGraph();
-  const [dimensions, setDimensions] = useState({ width: window.innerWidth, height: window.innerHeight - 64 }); // Subtract header height
+  const [dimensions, setDimensions] = useState({ width: window.innerWidth, height: window.innerHeight - 80 });
 
   useEffect(() => {
     const handleResize = () => {
       setDimensions({
         width: window.innerWidth,
-        height: window.innerHeight - 64
+        height: window.innerHeight - 80
       });
     };
 
     window.addEventListener('resize', handleResize);
-    handleResize(); // Initial call
+    handleResize();
 
     return () => window.removeEventListener('resize', handleResize);
   }, []);
@@ -72,47 +72,37 @@ const GraphCanvas: React.FC<GraphCanvasProps> = ({ onRef }) => {
 
   const handleNodeClick = useCallback((node: any) => {
     setSelectedNode(node);
-    // Center on node
     fgRef.current?.centerAt(node.x, node.y, 1000);
     fgRef.current?.zoom(2, 1000);
   }, [setSelectedNode]);
 
-  const zoomToFit = () => {
-    fgRef.current?.zoomToFit(400);
-  };
-
-  const zoomIn = () => {
-    const currentZoom = fgRef.current?.zoom() || 1;
-    fgRef.current?.zoom(currentZoom * 1.5, 400);
-  };
-
-  const zoomOut = () => {
-    const currentZoom = fgRef.current?.zoom() || 1;
-    fgRef.current?.zoom(currentZoom / 1.5, 400);
-  };
-
-  const resetCamera = () => {
-    fgRef.current?.centerAt(0, 0, 400);
-    fgRef.current?.zoom(1, 400);
-  };
 
   return (
-    <div className="w-full h-full bg-slate-900 overflow-hidden relative">
+    <div className="w-full h-full bg-ps-black overflow-hidden relative">
       <ForceGraph2D
         ref={fgRef as any}
         graphData={filteredData}
         width={dimensions.width}
         height={dimensions.height}
         nodeLabel={(node: any) => `
-          <div class="p-3 bg-slate-900/95 backdrop-blur-md border border-slate-700 rounded-lg shadow-2xl min-w-[150px]">
-            <div class="font-bold text-blue-400 mb-2 border-b border-slate-800 pb-1">${node.name}</div>
-            <div class="grid grid-cols-2 gap-x-4 gap-y-1 text-[10px]">
-              <span class="text-slate-500 uppercase font-bold">Type</span>
-              <span class="text-slate-200 text-right font-medium">${node.fileType}</span>
-              <span class="text-slate-500 uppercase font-bold">Community</span>
-              <span class="text-slate-200 text-right font-medium">#${node.group}</span>
-              <span class="text-slate-500 uppercase font-bold">Connections</span>
-              <span class="text-slate-200 text-right font-mono font-bold">${node.degree}</span>
+          <div class="p-ps-24 bg-ps-black/90 backdrop-blur-3xl border border-ps-white/10 rounded-ps-20 shadow-ps-80 min-w-[280px] font-sst animate-in fade-in zoom-in-95 duration-300">
+            <div class="flex items-center gap-ps-12 mb-ps-16 border-b border-ps-white/10 pb-ps-12">
+              <div class="w-ps-8 h-ps-8 rounded-full shadow-ps-focus" style="background-color: hsl(${node.group * 40}, 70%, 60%)"></div>
+              <div class="text-[18px] font-medium text-ps-white tracking-tight truncate">${node.name}</div>
+            </div>
+            <div class="grid grid-cols-2 gap-y-ps-12">
+              <div class="flex flex-col">
+                <span class="text-[10px] tracking-widest text-ps-gray font-medium">Category</span>
+                <span class="text-ps-white text-[13px]">${node.fileType}</span>
+              </div>
+              <div class="flex flex-col items-end text-right">
+                <span class="text-[10px] tracking-widest text-ps-gray font-medium">Signal</span>
+                <span class="text-ps-cyan text-[13px] font-medium">${node.degree} links</span>
+              </div>
+            </div>
+            <div class="mt-ps-16 pt-ps-12 border-t border-ps-white/5 flex items-center justify-between">
+              <span class="text-[10px] text-ps-gray font-mono tracking-tighter">Community Channel ${node.group}</span>
+              <div class="w-2 h-2 rounded-full bg-ps-blue/30"></div>
             </div>
           </div>
         `}
@@ -121,44 +111,70 @@ const GraphCanvas: React.FC<GraphCanvasProps> = ({ onRef }) => {
         linkDirectionalArrowRelPos={1}
         onNodeClick={handleNodeClick}
         onNodeHover={setHoveredNode as any}
-        backgroundColor="#0f172a"
-        linkWidth={(link: any) => highlightLinks.has(link) ? 2 : 0.5}
-        linkColor={(link: any) => highlightLinks.has(link) ? '#60a5fa' : 'rgba(255, 255, 255, 0.08)'}
+        backgroundColor="#000000"
+        linkWidth={(link: any) => highlightLinks.has(link) ? 3 : 0.8}
+        linkColor={(link: any) => highlightLinks.has(link) ? '#1eaedb' : 'rgba(255, 255, 255, 0.08)'}
         linkDirectionalParticles={(link: any) => highlightLinks.has(link) ? 4 : 0}
         linkDirectionalParticleWidth={2}
         nodeCanvasObject={(node: any, ctx, globalScale) => {
-          const label = node.name;
-          const fontSize = 12 / globalScale;
-          ctx.font = `${fontSize}px Inter, system-ui, sans-serif`;
-          
           const isHighlighted = highlightNodes.has(node.id);
           const isDimmed = highlightNodes.size > 0 && !isHighlighted;
           const isSelected = selectedNode?.id === node.id;
-
-          const size = (isSelected ? 8 : 5);
           
-          // Draw circle
-          ctx.beginPath();
-          ctx.arc(node.x, node.y, size, 0, 2 * Math.PI, false);
-          ctx.fillStyle = isDimmed ? 'rgba(50, 50, 50, 0.2)' : node.color;
-          ctx.fill();
+          const baseSize = 5;
+          let size = isSelected ? baseSize * 1.6 : baseSize;
+          if (isHighlighted && !isSelected) size = baseSize * 1.3;
 
-          if (isSelected) {
-            ctx.strokeStyle = '#fff';
-            ctx.lineWidth = 2 / globalScale;
+          // Dimmed state
+          if (isDimmed) {
+            ctx.beginPath();
+            ctx.arc(node.x, node.y, size, 0, 2 * Math.PI, false);
+            ctx.fillStyle = 'rgba(255, 255, 255, 0.03)';
+            ctx.fill();
+            return;
+          }
+
+          // PlayStation Signature Interaction Ring
+          if (isHighlighted || isSelected) {
+            // PlayStation Blue outer ring shadow bloom
+            ctx.shadowBlur = 15 / globalScale;
+            ctx.shadowColor = '#0070cc';
+            
+            ctx.beginPath();
+            ctx.arc(node.x, node.y, size + 2.5 / globalScale, 0, 2 * Math.PI, false);
+            ctx.strokeStyle = '#0070cc';
+            ctx.lineWidth = 2.5 / globalScale;
             ctx.stroke();
-          } else if (isHighlighted) {
-            ctx.strokeStyle = '#60a5fa';
-            ctx.lineWidth = 2 / globalScale;
+
+            ctx.shadowBlur = 0; // Reset shadow
+
+            // White 2px border appearance
+            ctx.beginPath();
+            ctx.arc(node.x, node.y, size + 0.8 / globalScale, 0, 2 * Math.PI, false);
+            ctx.strokeStyle = '#ffffff';
+            ctx.lineWidth = 1.8 / globalScale;
             ctx.stroke();
           }
 
-          // Draw label if zoomed in enough or highlighted
-          if (globalScale > 1.5 || isHighlighted) {
+          // Main Node Body (Fill shifts to Cyan on hover)
+          ctx.beginPath();
+          ctx.arc(node.x, node.y, size, 0, 2 * Math.PI, false);
+          ctx.fillStyle = isSelected || isHighlighted ? '#1eaedb' : (node.color || '#0070cc');
+          ctx.fill();
+
+          // Label (SST font voice)
+          if (globalScale > 1.8 || isHighlighted) {
+            const fontSize = (isHighlighted ? 15 : 13) / globalScale;
+            ctx.font = `${isHighlighted ? '600' : '300'} ${fontSize}px SST, Arial, Helvetica, sans-serif`;
             ctx.textAlign = 'center';
             ctx.textBaseline = 'middle';
-            ctx.fillStyle = isDimmed ? 'rgba(255, 255, 255, 0.1)' : (isHighlighted ? '#fff' : 'rgba(255, 255, 255, 0.6)');
-            ctx.fillText(label, node.x, node.y + size + fontSize);
+            ctx.fillStyle = isHighlighted ? '#ffffff' : 'rgba(255, 255, 255, 0.6)';
+            
+            // Draw text with a very subtle shadow for readability
+            ctx.shadowColor = 'rgba(0,0,0,0.5)';
+            ctx.shadowBlur = 4 / globalScale;
+            ctx.fillText(node.name, node.x, node.y + size + fontSize + 4 / globalScale);
+            ctx.shadowBlur = 0;
           }
         }}
         cooldownTicks={100}
@@ -166,30 +182,32 @@ const GraphCanvas: React.FC<GraphCanvasProps> = ({ onRef }) => {
         d3VelocityDecay={0.3}
       />
 
-      {/* Control Buttons */}
-      <div className="absolute bottom-6 left-1/2 -translate-x-1/2 flex items-center gap-2 z-20">
-        <div className="flex items-center bg-slate-900/80 backdrop-blur-md border border-slate-800 rounded-xl overflow-hidden shadow-2xl">
+      {/* PlayStation Control Bar - Premium Floating */}
+      <div className="absolute bottom-6 sm:bottom-12 left-1/2 -translate-x-1/2 flex items-center gap-3 z-40 animate-in slide-in-from-bottom-8 duration-700 w-auto max-w-[95vw]">
+        <div className="flex items-center bg-[#121314] p-2 rounded-[999px] shadow-[0_5px_9px_0_rgba(0,0,0,0.8)] border border-white/10">
           <button 
             onClick={() => setFilterOpen(!isFilterOpen)} 
-            className={`p-3 transition-all border-r border-slate-800 ${isFilterOpen ? 'text-blue-400 bg-blue-500/10' : 'text-slate-300 hover:text-white hover:bg-slate-800'}`} 
-            title="Toggle Filters"
+            className={`w-[48px] h-[48px] flex items-center justify-center rounded-[999px] transition-all duration-[180ms] shrink-0 border-2 border-transparent ${isFilterOpen ? 'bg-[#0070cc] text-white shadow-[0_0_0_2px_#0070cc] scale-[1.2]' : 'bg-[rgba(255,255,255,0.05)] text-[#cccccc] hover:bg-[#1eaedb] hover:text-white hover:border-white hover:shadow-[0_0_0_2px_#1eaedb] hover:scale-[1.2]'}`}
+            title="Neural Filters"
           >
-            <Filter size={20} />
+            <Filter strokeWidth={1.5} size={20} />
           </button>
-          <button onClick={zoomIn} className="p-3 text-slate-300 hover:text-white hover:bg-slate-800 transition-all border-r border-slate-800" title="Zoom In">
-            <ZoomIn size={20} />
-          </button>
-          <button onClick={zoomOut} className="p-3 text-slate-300 hover:text-white hover:bg-slate-800 transition-all" title="Zoom Out">
-            <ZoomOut size={20} />
-          </button>
-        </div>
-        
-        <div className="flex items-center bg-slate-900/80 backdrop-blur-md border border-slate-800 rounded-xl overflow-hidden shadow-2xl">
-          <button onClick={zoomToFit} className="p-3 text-slate-300 hover:text-white hover:bg-slate-800 transition-all border-r border-slate-800" title="Fit to Screen">
-            <Maximize size={20} />
-          </button>
-          <button onClick={resetCamera} className="p-3 text-slate-300 hover:text-white hover:bg-slate-800 transition-all" title="Reset View">
-            <RotateCcw size={20} />
+          
+          <div className="w-[1px] h-6 bg-white/10 mx-2 shrink-0"></div>
+
+          <div className="flex items-center gap-2">
+            <button onClick={() => fgRef.current?.zoom(fgRef.current.zoom() * 1.5, 400)} className="w-[48px] h-[48px] flex items-center justify-center rounded-[999px] bg-[rgba(255,255,255,0.05)] text-[#cccccc] hover:bg-[#1eaedb] hover:text-white hover:border-white hover:shadow-[0_0_0_2px_#1eaedb] hover:scale-[1.2] transition-all duration-[180ms] shrink-0 border-2 border-transparent" title="Zoom In">
+              <Plus strokeWidth={1.5} size={20} />
+            </button>
+            <button onClick={() => fgRef.current?.zoom(fgRef.current.zoom() * 0.7, 400)} className="w-[48px] h-[48px] flex items-center justify-center rounded-[999px] bg-[rgba(255,255,255,0.05)] text-[#cccccc] hover:bg-[#1eaedb] hover:text-white hover:border-white hover:shadow-[0_0_0_2px_#1eaedb] hover:scale-[1.2] transition-all duration-[180ms] shrink-0 border-2 border-transparent" title="Zoom Out">
+              <Minus strokeWidth={1.5} size={20} />
+            </button>
+          </div>
+          
+          <div className="w-[1px] h-6 bg-white/10 mx-2 shrink-0"></div>
+
+          <button onClick={() => fgRef.current?.zoomToFit(400)} className="w-[48px] h-[48px] flex items-center justify-center rounded-[999px] bg-[rgba(255,255,255,0.05)] text-[#cccccc] hover:bg-[#1eaedb] hover:text-white hover:border-white hover:shadow-[0_0_0_2px_#1eaedb] hover:scale-[1.2] transition-all duration-[180ms] shrink-0 border-2 border-transparent" title="Fit to View">
+            <Maximize strokeWidth={1.5} size={20} />
           </button>
         </div>
       </div>
@@ -198,3 +216,4 @@ const GraphCanvas: React.FC<GraphCanvasProps> = ({ onRef }) => {
 };
 
 export default GraphCanvas;
+
