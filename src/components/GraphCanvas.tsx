@@ -6,7 +6,7 @@ import { useFilteredGraph } from '../hooks/useFilteredGraph';
 import { Maximize, Filter, Plus, Minus } from 'lucide-react';
 
 interface GraphCanvasProps {
-  onRef?: (ref: React.RefObject<ForceGraphMethods>) => void;
+  onRef?: (ref: React.RefObject<ForceGraphMethods | null>) => void;
 }
 
 const GraphCanvas: React.FC<GraphCanvasProps> = ({ onRef }) => {
